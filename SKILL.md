@@ -69,6 +69,8 @@ version: "1.0.0"
 
 参见 [system-prompt.md](system-prompt.md)。
 
+作为 Skill 使用时，只采用其中的分析规则，直接用自然语言回答；其中的 JSON 输出格式（第十一节）只适用于通过 API 接入的程序。
+
 ## 参考实现
 
 参见 [src/index.js](src/index.js) 中的 `buildSystemPrompt()` 函数和 `callDeepSeek()` 运行时逻辑。

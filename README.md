@@ -6,7 +6,7 @@
 
 这不是一个网页应用，而是一个 **AI Agent 技能（Skill）**——一套经过实战验证的提示词工程方法论，封装成可复用的分析框架。
 
-核心是 Worker 里那个约 200 行的 `buildSystemPrompt()` 函数。它定义了一套分析行为规范：
+核心是 Worker 里那个 `buildSystemPrompt()` 函数。它定义了一套分析行为规范：
 
 - **默认直接分析，追问是例外**——信息不全时用假设分支展开，不反复问用户
 - **硬信息 / 软信息区分**——软信息（底线、价值偏好）永远不追问，用假设展开
@@ -24,9 +24,11 @@
 
 提取 `system-prompt.md` 中的提示词，嵌入任何兼容的 AI 应用中（DeepSeek / OpenAI 等），配合 function calling 或 streaming SSE 即可。
 
+`system-prompt.md` 和 `system-prompt.js` 由 `src/index.js` 自动生成。修改提示词请改 `src/index.js`，再运行 `node scripts/build-prompt.mjs`。
+
 ### 完整部署
 
-如需部署为带 Web 界面的问答应用，参见 [zlxamx.github.io](https://github.com/zlxamx/zlxamx.github.io) 仓库中的 `runtime/materialist-dialectics-proxy/` 目录。
+如需部署为带 Web 界面的问答应用，参见 [zlxamx.github.io 的 `fix/dialectics-p0` 分支](https://github.com/zlxamx/zlxamx.github.io/tree/fix/dialectics-p0)中的 `runtime/materialist-dialectics-proxy/` 目录。
 
 ## License
 
